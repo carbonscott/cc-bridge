@@ -101,13 +101,13 @@ def start_session(ssh_cmd: list[str], name: str, foreground: bool):
         nonlocal server_alive
         try:
             # Read one JSON line from client
-            data = b""
+            data = bytearray()
             while True:
                 chunk = conn.recv(4096)
                 if not chunk:
                     return
                 data += chunk
-                if b"\n" in data:
+                if b"\n" in chunk:
                     break
 
             request_line = data.split(b"\n", 1)[0] + b"\n"
