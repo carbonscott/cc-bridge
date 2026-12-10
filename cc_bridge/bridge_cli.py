@@ -41,7 +41,7 @@ def send_request(request: dict, sock_path: Path) -> dict:
         sock.sendall((json.dumps(request) + "\n").encode())
         sock.shutdown(socket.SHUT_WR)
 
-        data = b""
+        data = bytearray()
         while True:
             chunk = sock.recv(65536)
             if not chunk:
